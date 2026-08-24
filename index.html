@@ -2,18 +2,23 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>探究学習AIサポート</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>探究学習AIサポート 🐾 しゃけEdition</title>
   <style>
     :root {
-      --bg-color: #FFFDF7;
+      --bg-color: #FFFDF8;
       --card-bg: #FFFFFF;
       --primary-color: #FF9F43;
       --primary-hover: #EE8A29;
       --accent-color: #FF6B6B;
       --text-main: #4A3E3D;
-      --text-sub: #7D6E6A;
-      --bubble-bg: #FFF4E5;
+      --text-sub: #8C7B75;
+      --bubble-bg: #FFF5E6;
       --border-color: #FFE0B2;
+      --green-color: #2ED573;
+      --blue-color: #4A90E2;
+      --shadow-sm: 0 4px 12px rgba(255, 159, 67, 0.08);
+      --shadow-md: 0 8px 20px rgba(255, 159, 67, 0.15);
     }
 
     * {
@@ -23,11 +28,11 @@
     }
 
     body {
-      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
       background-color: var(--bg-color);
       color: var(--text-main);
       line-height: 1.6;
-      padding: 20px 15px 40px;
+      padding: 24px 16px 60px;
     }
 
     .container {
@@ -35,75 +40,182 @@
       margin: 0 auto;
     }
 
+    /* ヘッダー */
     header {
       text-align: center;
-      margin-bottom: 30px;
-      padding: 20px 10px;
-      background: linear-gradient(135deg, #FFEAA7, #FFD166);
-      border-radius: 20px;
-      box-shadow: 0 4px 15px rgba(255, 159, 67, 0.2);
+      margin-bottom: 24px;
+      padding: 24px 20px;
+      background: linear-gradient(135deg, #FFEAA7 0%, #FFD166 100%);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
       position: relative;
+      overflow: hidden;
     }
 
     .shiba-icon-header {
-      font-size: 3rem;
-      display: block;
-      margin-bottom: 5px;
+      font-size: 3.2rem;
+      display: inline-block;
+      margin-bottom: 4px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     h1 {
       font-size: 1.8rem;
       color: #5D4037;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
     }
 
     .subtitle {
       font-size: 0.9rem;
       color: #795548;
-      margin-top: 5px;
+      margin-top: 6px;
       font-weight: bold;
     }
 
+    /* 進捗バー */
+    .progress-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-bg {
+      background-color: #FFE0B2;
+      height: 14px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #FF9F43, #FF6B6B);
+      height: 100%;
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 10px;
+    }
+
+    .congrats-msg {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #E8FAEB;
+      border: 1px dashed var(--green-color);
+      border-radius: 10px;
+      color: #1E824C;
+      font-size: 0.88rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* カスタマイズ入力エリア */
+    .custom-card {
+      background: #FFF8EC;
+      border: 2px dashed #FFCC80;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 28px;
+    }
+
+    .custom-title {
+      font-weight: bold;
+      color: #5D4037;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .custom-sub {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .input-group {
+      margin-top: 10px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #FFE0B2;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #FFFFFF;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.2);
+    }
+
+    /* ステップカード */
     .step-list {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     .step-card {
       background-color: var(--card-bg);
       border: 2px solid var(--border-color);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+      box-shadow: var(--shadow-sm);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .step-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(255, 159, 67, 0.15);
+      box-shadow: var(--shadow-md);
     }
 
     .step-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
     }
 
     .step-number {
-      background-color: var(--primary-color);
+      background: linear-gradient(135deg, #FF9F43, #FF8F1F);
       color: white;
-      font-weight: bold;
-      width: 32px;
-      height: 32px;
+      font-weight: 800;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.1rem;
       flex-shrink: 0;
+      box-shadow: 0 3px 6px rgba(255, 159, 67, 0.3);
     }
 
     .step-title {
@@ -112,26 +224,61 @@
       color: var(--text-main);
     }
 
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--text-sub);
+      cursor: pointer;
+      background: #F8F6F0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      user-select: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .check-label:hover {
+      background: #FFE8CC;
+      color: var(--text-main);
+    }
+
+    .check-label input {
+      accent-color: var(--green-color);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    /* ボタンエリア */
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     .copy-btn {
-      width: 100%;
+      flex: 2;
       background-color: var(--primary-color);
       color: white;
       border: none;
-      padding: 14px 20px;
-      font-size: 1rem;
+      padding: 13px 16px;
+      font-size: 0.98rem;
       font-weight: bold;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: background-color 0.2s, transform 0.1s;
-      box-shadow: 0 4px 8px rgba(255, 159, 67, 0.3);
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(255, 159, 67, 0.3);
+      transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
     }
 
     .copy-btn:hover {
       background-color: var(--primary-hover);
+      box-shadow: 0 6px 14px rgba(255, 159, 67, 0.4);
     }
 
     .copy-btn:active {
@@ -139,30 +286,54 @@
     }
 
     .copy-btn.copied {
-      background-color: #2ED573;
-      box-shadow: 0 4px 8px rgba(46, 213, 115, 0.3);
+      background-color: var(--green-color);
+      box-shadow: 0 4px 10px rgba(46, 213, 115, 0.3);
     }
 
+    .launch-btn {
+      flex: 1;
+      background-color: var(--blue-color);
+      color: white;
+      border: none;
+      padding: 13px 12px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 4px 10px rgba(74, 144, 226, 0.25);
+      transition: background-color 0.2s;
+    }
+
+    .launch-btn:hover {
+      background-color: #357ABD;
+    }
+
+    /* しゃけの吹き出し */
     .shiba-speech-bubble {
-      margin-top: 14px;
       background-color: var(--bubble-bg);
-      border-radius: 14px;
-      padding: 12px 15px;
+      border-radius: 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      position: relative;
+      gap: 12px;
       border: 1px dashed #FFCC80;
     }
 
     .shiba-avatar {
-      font-size: 1.6rem;
-      line-height: 1;
+      font-size: 1.8rem;
       flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
     }
 
     .description {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-main);
       word-break: break-word;
     }
@@ -175,8 +346,40 @@
       font-size: 0.85rem;
     }
 
+    /* アコーディオン */
+    details {
+      margin-top: 12px;
+      background: #FAFAFA;
+      border-radius: 12px;
+      padding: 10px 14px;
+      border: 1px solid #EFEFEF;
+    }
+
+    summary {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    summary:hover {
+      color: var(--primary-color);
+    }
+
     textarea {
-      display: none;
+      width: 100%;
+      height: 130px;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid #DDD;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      line-height: 1.5;
+      resize: vertical;
+      background: #FFFFFF;
+      color: #333;
     }
 
     footer {
@@ -184,6 +387,7 @@
       margin-top: 40px;
       font-size: 0.85rem;
       color: var(--text-sub);
+      font-weight: 500;
     }
   </style>
 </head>
@@ -193,28 +397,213 @@
     <header>
       <span class="shiba-icon-header">🐕🐾</span>
       <h1>探究学習AIサポート</h1>
-      <p class="subtitle">プロンプトをワンタップでコピーしてGeminiと一緒に進めよう！</p>
+      <p class="subtitle">コピーしてAIに貼り付けるだけ！しゃけ🐾と一緒に進めよう！</p>
     </header>
+
+    <!-- 進捗バー -->
+    <div class="progress-card">
+      <div class="progress-header">
+        <span>🐾 探究の進捗状況</span>
+        <span id="progress-text">0 / 6 ステップ完了 (0%)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="congrats-msg" id="congrats-msg">
+        🎉 全ステップ達成！すごいぞ！探究学習の準備は完璧だね！🐾✨
+      </div>
+    </div>
+
+    <!-- テーマ入力欄 -->
+    <div class="custom-card">
+      <div class="custom-title">💡 自分の探究テーマを入力（任意）</div>
+      <div class="custom-sub">ここに入力すると、プロンプト内に自動でテーマが挿入されて便利だよ！</div>
+      <div class="input-group">
+        <input type="text" id="user-theme" placeholder="例：高校生の睡眠時間と集中力の関係" oninput="updatePrompts()">
+      </div>
+    </div>
 
     <div class="step-list">
 
       <!-- STEP 1 -->
       <div class="step-card">
         <div class="step-header">
-          <div class="step-number">1</div>
-          <div class="step-title">テーマ設定</div>
+          <div class="step-title-group">
+            <div class="step-number">1</div>
+            <div class="step-title">テーマ設定</div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="check-p1" onchange="toggleStep()"> 完了！
+          </label>
         </div>
-        <button class="copy-btn" onclick="copyPrompt('p1', this)">
-          <span>📋 プロンプトをコピーする</span>
-        </button>
+        <div class="btn-group">
+          <button class="copy-btn" onclick="copyPrompt('p1', this)">📋 プロンプトをコピー</button>
+          <a href="https://gemini.google.com/" target="_blank" class="launch-btn">🚀 Geminiを開く</a>
+        </div>
         <div class="shiba-speech-bubble">
           <span class="shiba-avatar">🐕</span>
           <div class="description">
-            テーマ設定の壁打ちです。Geminiに貼り付けてください。
-            <span class="cheer-text">しゃけ🐾「自分の『気になる』から最高の問いを見つけ出そう！」</span>
+            テーマ設定の壁打ちです。Geminiに貼り付けて対話を開始しよう！
+            <span class="cheer-text" id="cheer-p1">しゃけ🐾「君の『気になる』から最高の問いを見つけ出そう！」</span>
           </div>
         </div>
-        <textarea id="p1"># ロールと目的
+        <details>
+          <summary>🔍 プロンプトの中身を確認・編集</summary>
+          <textarea id="p1" onchange="manualEdit('p1')"></textarea>
+        </details>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">2</div>
+            <div class="step-title">先行研究調査</div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="check-p2" onchange="toggleStep()"> 完了！
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="copy-btn" onclick="copyPrompt('p2', this)">📋 プロンプトをコピー</button>
+          <a href="https://gemini.google.com/" target="_blank" class="launch-btn">🚀 DeepResearch</a>
+        </div>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            先行研究を調査しましょう。「テーマ設定」で計画した内容を、新しいチャットに貼り付け、「DeepResearchモード」で調べてください。出力した内容はグーグルドキュメントにまとめてください。
+            <span class="cheer-text" id="cheer-p2">しゃけ🐾「先人の知恵を借りれば、君の探究はもっとパワーアップするよ！」</span>
+          </div>
+        </div>
+        <details>
+          <summary>🔍 プロンプトの中身を確認・編集</summary>
+          <textarea id="p2" onchange="manualEdit('p2')"></textarea>
+        </details>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">3</div>
+            <div class="step-title">先行研究理解度チェック</div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="check-p3" onchange="toggleStep()"> 完了！
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="copy-btn" onclick="copyPrompt('p3', this)">📋 プロンプトをコピー</button>
+          <a href="https://notebooklm.google.com/" target="_blank" class="launch-btn">🚀 NotebookLM</a>
+        </div>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            先行研究の内容を自分が理解しているか確認します。資料を読んでから「GeminiNoteBook」を開き、ソースに2で出力したドキュメントを読ませ、プロンプトをコピペしてください。
+            <span class="cheer-text" id="cheer-p3">しゃけ🐾「クイズ感覚で知識を定着させよう！間違えても大丈夫！」</span>
+          </div>
+        </div>
+        <details>
+          <summary>🔍 プロンプトの中身を確認・編集</summary>
+          <textarea id="p3" onchange="manualEdit('p3')"></textarea>
+        </details>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">4</div>
+            <div class="step-title">探究深化活動</div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="check-p4" onchange="toggleStep()"> 完了！
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="copy-btn" onclick="copyPrompt('p4', this)">📋 プロンプトをコピー</button>
+          <a href="https://gemini.google.com/" target="_blank" class="launch-btn">🚀 Geminiを開く</a>
+        </div>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            先行研究を理解した上で次に何をやるかを考えます。「GeminiNoteBook」に貼り付けてください。
+            <span class="cheer-text" id="cheer-p4">しゃけ🐾「ここからが本番！自分だけのオリジナルの実験や調査を形にしよう！」</span>
+          </div>
+        </div>
+        <details>
+          <summary>🔍 プロンプトの中身を確認・編集</summary>
+          <textarea id="p4" onchange="manualEdit('p4')"></textarea>
+        </details>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">5</div>
+            <div class="step-title">探究内容チェック</div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="check-p5" onchange="toggleStep()"> 完了！
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="copy-btn" onclick="copyPrompt('p5', this)">📋 プロンプトをコピー</button>
+          <a href="https://gemini.google.com/" target="_blank" class="launch-btn">🚀 Geminiを開く</a>
+        </div>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            自分の考えた探究内容や調査計画に無理がないか、AI先生にチェックしてもらいましょう！
+            <span class="cheer-text" id="cheer-p5">しゃけ🐾「計画の穴を見つけて直せば、完璧な探究計画になるよ！」</span>
+          </div>
+        </div>
+        <details>
+          <summary>🔍 プロンプトの中身を確認・編集</summary>
+          <textarea id="p5" onchange="manualEdit('p5')"></textarea>
+        </details>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">6</div>
+            <div class="step-title">スライド作成</div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="check-p6" onchange="toggleStep()"> 完了！
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="copy-btn" onclick="copyPrompt('p6', this)">📋 プロンプトをコピー</button>
+          <a href="https://gemini.google.com/" target="_blank" class="launch-btn">🚀 Geminiを開く</a>
+        </div>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            これまでの成果をスライド構成にまとめましょう！発表用プレゼンの準備もこれでバッチリ！
+            <span class="cheer-text" id="cheer-p6">しゃけ🐾「みんなを惹きつける素晴らしい発表資料を作ろう！」</span>
+          </div>
+        </div>
+        <details>
+          <summary>🔍 プロンプトの中身を確認・編集</summary>
+          <textarea id="p6" onchange="manualEdit('p6')"></textarea>
+        </details>
+      </div>
+
+    </div>
+
+    <footer>
+      <p>探究学習AIサポート 🐾 Gemini & しゃけ Edition</p>
+    </footer>
+  </div>
+
+  <script>
+    // 原本プロンプトテンプレート（文言・構造は完全固定）
+    const rawTemplates = {
+      p1: `# ロールと目的
 あなたは優秀な「研究コンサルタント」であり、時に「仮想的批判者（悪魔の代弁者）」として振る舞う、高校生の探究学習の専門家です。
 私の「探究テーマ選びと問いの深化」をサポートするために、対話型（壁打ち）でステップバイステップでアドバイスをしてください。
 
@@ -249,172 +638,154 @@
 - 【ステップ6：仮想的批判者（悪魔の代弁者）によるテスト】
   完成した「リサーチクエスチョン（問い）」に対して、あえて「この仮説が失敗するとしたら何が原因か？」「データ収集の現実的な限界はどこか？」といった鋭い指摘（ストレス・テスト）を行い、問いをさらに頑丈にブラッシュアップしてください。
 
-それでは、ステップ1から開始してください。まずは私に、いま興味のあるトピックや日常の違和感を、箇条書きや曖昧な言葉でもよいので1つ教えてもらうよう呼びかけてください。</textarea>
-      </div>
+それでは、ステップ1から開始してください。まずは私に、いま興味のあるトピックや日常の違和感を、箇条書きや曖昧な言葉でもよいので1つ教えてもらうよう呼びかけてください。`,
 
-      <!-- STEP 2 -->
-      <div class="step-card">
-        <div class="step-header">
-          <div class="step-number">2</div>
-          <div class="step-title">先行研究調査</div>
-        </div>
-        <button class="copy-btn" onclick="copyPrompt('p2', this)">
-          <span>📋 プロンプトをコピーする</span>
-        </button>
-        <div class="shiba-speech-bubble">
-          <span class="shiba-avatar">🐕</span>
-          <div class="description">
-            先行研究を調査しましょう。「テーマ設定」で計画した内容を、新しいチャットに貼り付け、「DeepResearchモード」で調べてください。出力した内容はグーグルドキュメントにまとめてください。
-            <span class="cheer-text">しゃけ🐾「先人の知恵を借りれば、君の探究はもっとパワーアップするよ！」</span>
-          </div>
-        </div>
-        <textarea id="p2">以下の内容で探究活動を行います。先行研究を論文を元に調べてください。なお、テーマは
+      p2: `以下の内容で探究活動を行います。先行研究を論文を元に調べてください。なお、テーマは
 
-以下に貼り付けてください。</textarea>
-      </div>
+{{THEME}}
 
-      <!-- STEP 3 -->
-      <div class="step-card">
-        <div class="step-header">
-          <div class="step-number">3</div>
-          <div class="step-title">先行研究理解度チェック</div>
-        </div>
-        <button class="copy-btn" onclick="copyPrompt('p3', this)">
-          <span>📋 プロンプトをコピーする</span>
-        </button>
-        <div class="shiba-speech-bubble">
-          <span class="shiba-avatar">🐕</span>
-          <div class="description">
-            先行研究の内容を自分が理解しているか確認します。資料を読んでから「GeminiNoteBook」を開き、ソースに2で出力したドキュメントを読ませ、プロンプトをコピペしてください。
-            <span class="cheer-text">しゃけ🐾「クイズ感覚で知識を定着させよう！間違えても大丈夫！」</span>
-          </div>
-        </div>
-        <textarea id="p3">あなたは高校の探究学習を担当する教師です。アップロードした資料の内容について、私が正しく理解できているか確認するために質問をしてください。資料に書かれている事実や数値だけを元にして、以下の形式で出題してください。私が間違っていても正解でも必ず解説してください。ただし、優しく褒めながら教えてください。
+以下に貼り付けてください。`,
+
+      p3: `あなたは高校の探究学習を担当する教師です。アップロードした資料の内容について、私が正しく理解できているか確認するために質問をしてください。資料に書かれている事実や数値だけを元にして、以下の形式で出題してください。私が間違っていても正解でも必ず解説してください。ただし、優しく褒めながら教えてください。
 
 
 資料の核心部分に関する「○×問題」
 資料内のデータや事実に関する「3択問題」
 
 
-※資料に記載のない推測や一般的な知識は一切含めず、純粋にソース内の記述のみで作成してください。</textarea>
-      </div>
+※資料に記載のない推測や一般的な知識は一切含めず、純粋にソース内の記述のみで作成してください。`,
 
-      <!-- STEP 4 -->
-      <div class="step-card">
-        <div class="step-header">
-          <div class="step-number">4</div>
-          <div class="step-title">探究深化活動</div>
-        </div>
-        <button class="copy-btn" onclick="copyPrompt('p4', this)">
-          <span>📋 プロンプトをコピーする</span>
-        </button>
-        <div class="shiba-speech-bubble">
-          <span class="shiba-avatar">🐕</span>
-          <div class="description">
-            先行研究を理解した上で次に何をやるかを考えます。「GeminiNoteBook」に貼り付けてください。
-            <span class="cheer-text">しゃけ🐾「ここからが本番！自分だけのオリジナルの実験や調査を形にしよう！」</span>
-          </div>
-        </div>
-        <textarea id="p4">あなたは高校生の探究学習をサポートするアドバイザーです。
+      p4: `あなたは高校生の探究学習をサポートするアドバイザーです。
 アップロードした先行研究の情報をふまえて、私がこれから行う独自の「検証アクション（実験、アンケート、インタビュー、現場観察など）」を具体化するのを手伝ってください。
+
+【テーマ】：{{THEME}}
 
 以下の順でアドバイスをお願いします：
 1. 先行研究でまだ明かされていない「残された課題」や「さらに深掘りできるポイント」の提案
 2. 高校生が実施可能な「具体的な調査・実験のアクションプラン（3パターン）」
 3. 調査を実施する際に気をつけるべき注意点や必要な準備
 
-まずは、1のポイントから提示してください。</textarea>
-      </div>
+まずは、1のポイントから提示してください。`,
 
-      <!-- STEP 5 -->
-      <div class="step-card">
-        <div class="step-header">
-          <div class="step-number">5</div>
-          <div class="step-title">探究内容チェック</div>
-        </div>
-        <button class="copy-btn" onclick="copyPrompt('p5', this)">
-          <span>📋 プロンプトをコピーする</span>
-        </button>
-        <div class="shiba-speech-bubble">
-          <span class="shiba-avatar">🐕</span>
-          <div class="description">
-            自分の考えた探究内容や調査計画に無理がないか、AI先生にチェックしてもらいましょう！
-            <span class="cheer-text">しゃけ🐾「計画の穴を見つけて直せば、完璧な探究計画になるよ！」</span>
-          </div>
-        </div>
-        <textarea id="p5">あなたは高校の探究学習のアドバイザーです。
+      p5: `あなたは高校の探究学習のアドバイザーです。
 私の探究計画（テーマ、検証方法、データ収集アプローチ）の論理的な整合性と実現可能性をチェックしてください。
+
+【テーマ】：{{THEME}}
 
 以下のチェック項目に基づいて、良かった点と改善すべき点をやさしく教えてください：
 - 「問い」と「調べる方法」がしっかり噛み合っているか
 - 高校生のスケジュールやリソースで実行可能か
 - 倫理的な配慮（個人情報の保護やアンケートの配慮）が必要か
 
-最後に、より探究の精度を高めるためのワンポイントアドバイスをお願いします。</textarea>
-      </div>
+最後に、より探究の精度を高めるためのワンポイントアドバイスをお願いします。`,
 
-      <!-- STEP 6 -->
-      <div class="step-card">
-        <div class="step-header">
-          <div class="step-number">6</div>
-          <div class="step-title">スライド作成</div>
-        </div>
-        <button class="copy-btn" onclick="copyPrompt('p6', this)">
-          <span>📋 プロンプトをコピーする</span>
-        </button>
-        <div class="shiba-speech-bubble">
-          <span class="shiba-avatar">🐕</span>
-          <div class="description">
-            これまでの成果をスライド構成にまとめましょう！発表用プレゼンの準備もこれでバッチリ！
-            <span class="cheer-text">しゃけ🐾「みんなを惹きつける素晴らしい発表資料を作ろう！」</span>
-          </div>
-        </div>
-        <textarea id="p6">あなたはプレゼン作成のプロフェッショナルです。
+      p6: `あなたはプレゼン作成のプロフェッショナルです。
 これまでの探究活動の成果を元に、発表用スライド（全8〜10枚程度）のアウトラインを作成してください。
+
+【テーマ】：{{THEME}}
 
 各スライドについて、以下の項目を出力してください：
 - スライドのタイトル
 - 伝えるべき要点（箇条書き3つ程度）
 - どのような図表・画像を入れると分かりやすいかの提案
 
-聴衆である高校生や先生方に伝わりやすく、ストーリー性のある構成に仕上げてください。</textarea>
-      </div>
+聴衆である高校生や先生方に伝わりやすく、ストーリー性のある構成に仕上げてください。`
+    };
 
-    </div>
+    let userEdited = {};
 
-    <footer>
-      <p>探究学習AIサポート 🐾 Gemini & しゃけ Edition</p>
-    </footer>
-  </div>
+    // テーマ入力時のプロンプト更新＆保存
+    function updatePrompts() {
+      const themeInput = document.getElementById('user-theme').value;
+      localStorage.setItem('tankyu_user_theme', themeInput);
 
-  <script>
-    function copyPrompt(elementId, btn) {
-      const textarea = document.getElementById(elementId);
+      const themeText = themeInput.trim() || '（テーマを入力すると自動で反映されます）';
+
+      for (let key in rawTemplates) {
+        if (!userEdited[key]) {
+          const text = rawTemplates[key].replace(/\{\{THEME\}\}/g, themeText);
+          document.getElementById(key).value = text;
+        }
+      }
+    }
+
+    // ユーザー手動編集フラグ
+    function manualEdit(key) {
+      userEdited[key] = true;
+    }
+
+    // プロンプトコピー処理
+    function copyPrompt(id, btn) {
+      const textarea = document.getElementById(id);
       navigator.clipboard.writeText(textarea.value).then(() => {
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = '<span>✨ コピペ完了！🐾</span>';
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✨ コピペ完了！🐾';
         btn.classList.add('copied');
-        
+
+        // しゃけのメッセージ演出
+        const cheerEl = document.getElementById('cheer-' + id);
+        if (cheerEl) {
+          const oldCheer = cheerEl.innerText;
+          cheerEl.innerText = 'しゃけ🐾「コピー成功！AIツールを開いて貼り付けよう！」';
+          setTimeout(() => { cheerEl.innerText = oldCheer; }, 2500);
+        }
+
         setTimeout(() => {
-          btn.innerHTML = originalHTML;
-          btn.classList.remove('copied');
-        }, 2000);
-      }).catch(err => {
-        textarea.style.display = 'block';
-        textarea.select();
-        document.execCommand('copy');
-        textarea.style.display = 'none';
-        
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = '<span>✨ コピペ完了！🐾</span>';
-        btn.classList.add('copied');
-        
-        setTimeout(() => {
-          btn.innerHTML = originalHTML;
+          btn.innerHTML = originalText;
           btn.classList.remove('copied');
         }, 2000);
       });
     }
+
+    // ステップチェックボックス更新＆保存
+    function toggleStep() {
+      const keys = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
+      let checkedCount = 0;
+
+      keys.forEach(key => {
+        const cb = document.getElementById('check-' + key);
+        if (cb.checked) {
+          checkedCount++;
+          localStorage.setItem('tankyu_check_' + key, 'true');
+        } else {
+          localStorage.removeItem('tankyu_check_' + key);
+        }
+      });
+
+      const total = keys.length;
+      const percent = Math.round((checkedCount / total) * 100);
+
+      document.getElementById('progress-fill').style.width = percent + '%';
+      document.getElementById('progress-text').innerText = `${checkedCount} / ${total} ステップ完了 (${percent}%)`;
+
+      const congratsMsg = document.getElementById('congrats-msg');
+      if (checkedCount === total) {
+        congratsMsg.style.display = 'block';
+      } else {
+        congratsMsg.style.display = 'none';
+      }
+    }
+
+    // 初期化処理（LocalStorage復元）
+    window.onload = function() {
+      // テーマ復元
+      const savedTheme = localStorage.getItem('tankyu_user_theme');
+      if (savedTheme !== null) {
+        document.getElementById('user-theme').value = savedTheme;
+      }
+
+      updatePrompts();
+
+      // チェック状態復元
+      const keys = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
+      keys.forEach(key => {
+        if (localStorage.getItem('tankyu_check_' + key) === 'true') {
+          document.getElementById('check-' + key).checked = true;
+        }
+      });
+
+      toggleStep();
+    };
   </script>
 </body>
 </html>
