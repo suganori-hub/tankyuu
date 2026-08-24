@@ -40,7 +40,6 @@
       margin: 0 auto;
     }
 
-    /* ヘッダー */
     header {
       text-align: center;
       margin-bottom: 24px;
@@ -48,8 +47,6 @@
       background: linear-gradient(135deg, #FFEAA7 0%, #FFD166 100%);
       border-radius: 24px;
       box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
     }
 
     .shiba-icon-header {
@@ -78,7 +75,6 @@
       font-weight: bold;
     }
 
-    /* 進捗バー */
     .progress-card {
       background: var(--card-bg);
       border: 2px solid var(--border-color);
@@ -125,7 +121,6 @@
       text-align: center;
     }
 
-    /* カスタマイズ入力エリア */
     .custom-card {
       background: #FFF8EC;
       border: 2px dashed #FFCC80;
@@ -169,7 +164,6 @@
       box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.2);
     }
 
-    /* ステップカード */
     .step-list {
       display: flex;
       flex-direction: column;
@@ -251,7 +245,6 @@
       cursor: pointer;
     }
 
-    /* ボタンエリア */
     .btn-group {
       display: flex;
       gap: 10px;
@@ -281,9 +274,7 @@
       box-shadow: 0 6px 14px rgba(255, 159, 67, 0.4);
     }
 
-    .copy-btn:active {
-      transform: scale(0.98);
-    }
+    .copy-btn:active { transform: scale(0.98); }
 
     .copy-btn.copied {
       background-color: var(--green-color);
@@ -310,11 +301,8 @@
       transition: background-color 0.2s;
     }
 
-    .launch-btn:hover {
-      background-color: #357ABD;
-    }
+    .launch-btn:hover { background-color: #357ABD; }
 
-    /* しゃけの吹き出し */
     .shiba-speech-bubble {
       background-color: var(--bubble-bg);
       border-radius: 16px;
@@ -346,7 +334,6 @@
       font-size: 0.85rem;
     }
 
-    /* アコーディオン */
     details {
       margin-top: 12px;
       background: #FAFAFA;
@@ -363,9 +350,7 @@
       user-select: none;
     }
 
-    summary:hover {
-      color: var(--primary-color);
-    }
+    summary:hover { color: var(--primary-color); }
 
     textarea {
       width: 100%;
@@ -400,21 +385,19 @@
       <p class="subtitle">コピーしてAIに貼り付けるだけ！しゃけ🐾と一緒に進めよう！</p>
     </header>
 
-    <!-- 進捗バー -->
     <div class="progress-card">
       <div class="progress-header">
         <span>🐾 探究の進捗状況</span>
-        <span id="progress-text">0 / 6 ステップ完了 (0%)</span>
+        <span id="progress-text">0 / 7 ステップ完了 (0%)</span>
       </div>
       <div class="progress-bar-bg">
         <div class="progress-bar-fill" id="progress-fill"></div>
       </div>
       <div class="congrats-msg" id="congrats-msg">
-        🎉 全ステップ達成！すごいぞ！探究学習の準備は完璧だね！🐾✨
+        🎉 全7ステップ達成！すごいぞ！最高の探究成果がまとまったね！🐾✨
       </div>
     </div>
 
-    <!-- テーマ入力欄 -->
     <div class="custom-card">
       <div class="custom-title">💡 自分の探究テーマを入力（任意）</div>
       <div class="custom-sub">ここに入力すると、プロンプト内に自動でテーマが挿入されて便利だよ！</div>
@@ -565,12 +548,12 @@
         </details>
       </div>
 
-      <!-- STEP 6 -->
+      <!-- STEP 6 (新規追加) -->
       <div class="step-card">
         <div class="step-header">
           <div class="step-title-group">
             <div class="step-number">6</div>
-            <div class="step-title">スライド作成</div>
+            <div class="step-title">データ分析・考察</div>
           </div>
           <label class="check-label">
             <input type="checkbox" id="check-p6" onchange="toggleStep()"> 完了！
@@ -583,13 +566,41 @@
         <div class="shiba-speech-bubble">
           <span class="shiba-avatar">🐕</span>
           <div class="description">
-            これまでの成果をスライド構成にまとめましょう！発表用プレゼンの準備もこれでバッチリ！
-            <span class="cheer-text" id="cheer-p6">しゃけ🐾「みんなを惹きつける素晴らしい発表資料を作ろう！」</span>
+            アンケートや実験で得られたデータをAIと一緒に分析し、「何が言えるのか」結論をまとめましょう！
+            <span class="cheer-text" id="cheer-p6">しゃけ🐾「収集したデータから価値ある『気づき』を引き出そう！」</span>
           </div>
         </div>
         <details>
           <summary>🔍 プロンプトの中身を確認・編集</summary>
           <textarea id="p6" onchange="manualEdit('p6')"></textarea>
+        </details>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">7</div>
+            <div class="step-title">スライド作成</div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="check-p7" onchange="toggleStep()"> 完了！
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="copy-btn" onclick="copyPrompt('p7', this)">📋 プロンプトをコピー</button>
+          <a href="https://gemini.google.com/" target="_blank" class="launch-btn">🚀 Geminiを開く</a>
+        </div>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            これまでの成果をスライド構成にまとめましょう！発表用プレゼンの準備もこれでバッチリ！
+            <span class="cheer-text" id="cheer-p7">しゃけ🐾「みんなを惹きつける素晴らしい発表資料を作ろう！」</span>
+          </div>
+        </div>
+        <details>
+          <summary>🔍 プロンプトの中身を確認・編集</summary>
+          <textarea id="p7" onchange="manualEdit('p7')"></textarea>
         </details>
       </div>
 
@@ -601,7 +612,6 @@
   </div>
 
   <script>
-    // 原本プロンプトテンプレート（文言・構造は完全固定）
     const rawTemplates = {
       p1: `# ロールと目的
 あなたは優秀な「研究コンサルタント」であり、時に「仮想的批判者（悪魔の代弁者）」として振る舞う、高校生の探究学習の専門家です。
@@ -642,9 +652,9 @@
 
       p2: `以下の内容で探究活動を行います。先行研究を論文を元に調べてください。なお、テーマは
 
-{{THEME}}
+{{THEME}}です。
 
-以下に貼り付けてください。`,
+`,
 
       p3: `あなたは高校の探究学習を担当する教師です。アップロードした資料の内容について、私が正しく理解できているか確認するために質問をしてください。資料に書かれている事実や数値だけを元にして、以下の形式で出題してください。私が間違っていても正解でも必ず解説してください。ただし、優しく褒めながら教えてください。
 
@@ -679,7 +689,19 @@
 
 最後に、より探究の精度を高めるためのワンポイントアドバイスをお願いします。`,
 
-      p6: `あなたはプレゼン作成のプロフェッショナルです。
+      p6: `あなたは高校の探究学習のアドバイザーです。
+私が集めたデータや実践結果（アンケート結果、実験の数値、インタビュー発言、観察記録など）の分析と考察を手伝ってください。
+
+【テーマ】：{{THEME}}
+
+対話を通じて、以下の手順でサポートをお願いします：
+1. 私が入力するデータから「客観的な事実（データから直接言えること）」を整理してください。
+2. 最初の仮説と結果の間に「どんな一致・ズレ」があるか分析してください。
+3. その結果から「何が言えるか（考察・結論）」を提示し、考察の根拠を強化してください。
+
+まずは、私にどんなデータや調査結果が得られたかを箇条書きや概要で教えてもらうよう呼びかけてください。`,
+
+      p7: `あなたはプレゼン作成のプロフェッショナルです。
 これまでの探究活動の成果を元に、発表用スライド（全8〜10枚程度）のアウトラインを作成してください。
 
 【テーマ】：{{THEME}}
@@ -694,11 +716,9 @@
 
     let userEdited = {};
 
-    // テーマ入力時のプロンプト更新＆保存
     function updatePrompts() {
       const themeInput = document.getElementById('user-theme').value;
       localStorage.setItem('tankyu_user_theme', themeInput);
-
       const themeText = themeInput.trim() || '（テーマを入力すると自動で反映されます）';
 
       for (let key in rawTemplates) {
@@ -709,12 +729,10 @@
       }
     }
 
-    // ユーザー手動編集フラグ
     function manualEdit(key) {
       userEdited[key] = true;
     }
 
-    // プロンプトコピー処理
     function copyPrompt(id, btn) {
       const textarea = document.getElementById(id);
       navigator.clipboard.writeText(textarea.value).then(() => {
@@ -722,7 +740,6 @@
         btn.innerHTML = '✨ コピペ完了！🐾';
         btn.classList.add('copied');
 
-        // しゃけのメッセージ演出
         const cheerEl = document.getElementById('cheer-' + id);
         if (cheerEl) {
           const oldCheer = cheerEl.innerText;
@@ -737,14 +754,13 @@
       });
     }
 
-    // ステップチェックボックス更新＆保存
     function toggleStep() {
-      const keys = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
+      const keys = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'];
       let checkedCount = 0;
 
       keys.forEach(key => {
         const cb = document.getElementById('check-' + key);
-        if (cb.checked) {
+        if (cb && cb.checked) {
           checkedCount++;
           localStorage.setItem('tankyu_check_' + key, 'true');
         } else {
@@ -766,9 +782,7 @@
       }
     }
 
-    // 初期化処理（LocalStorage復元）
     window.onload = function() {
-      // テーマ復元
       const savedTheme = localStorage.getItem('tankyu_user_theme');
       if (savedTheme !== null) {
         document.getElementById('user-theme').value = savedTheme;
@@ -776,11 +790,11 @@
 
       updatePrompts();
 
-      // チェック状態復元
-      const keys = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
+      const keys = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'];
       keys.forEach(key => {
         if (localStorage.getItem('tankyu_check_' + key) === 'true') {
-          document.getElementById('check-' + key).checked = true;
+          const cb = document.getElementById('check-' + key);
+          if (cb) cb.checked = true;
         }
       });
 
