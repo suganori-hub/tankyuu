@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>探究学習AIサポート</title>
+  <style>
+    :root {
+      --bg-color: #FFFDF7;
+      --card-bg: #FFFFFF;
+      --primary-color: #FF9F43;
+      --primary-hover: #EE8A29;
+      --accent-color: #FF6B6B;
+      --text-main: #4A3E3D;
+      --text-sub: #7D6E6A;
+      --bubble-bg: #FFF4E5;
+      --border-color: #FFE0B2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px 15px 40px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px 10px;
+      background: linear-gradient(135deg, #FFEAA7, #FFD166);
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(255, 159, 67, 0.2);
+      position: relative;
+    }
+
+    .shiba-icon-header {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #5D4037;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #795548;
+      margin-top: 5px;
+      font-weight: bold;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-card {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(255, 159, 67, 0.15);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .step-number {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: bold;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--text-main);
+    }
+
+    .copy-btn {
+      width: 100%;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s, transform 0.1s;
+      box-shadow: 0 4px 8px rgba(255, 159, 67, 0.3);
+    }
+
+    .copy-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-btn.copied {
+      background-color: #2ED573;
+      box-shadow: 0 4px 8px rgba(46, 213, 115, 0.3);
+    }
+
+    .shiba-speech-bubble {
+      margin-top: 14px;
+      background-color: var(--bubble-bg);
+      border-radius: 14px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+      border: 1px dashed #FFCC80;
+    }
+
+    .shiba-avatar {
+      font-size: 1.6rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .description {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .cheer-text {
+      display: block;
+      margin-top: 4px;
+      color: var(--accent-color);
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+
+    textarea {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span class="shiba-icon-header">🐕🐾</span>
+      <h1>探究学習AIサポート</h1>
+      <p class="subtitle">プロンプトをワンタップでコピーしてGeminiと一緒に進めよう！</p>
+    </header>
+
+    <div class="step-list">
+
+      <!-- STEP 1 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <div class="step-title">テーマ設定</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p1', this)">
+          <span>📋 プロンプトをコピーする</span>
+        </button>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            テーマ設定の壁打ちです。Geminiに貼り付けてください。
+            <span class="cheer-text">しゃけ🐾「自分の『気になる』から最高の問いを見つけ出そう！」</span>
+          </div>
+        </div>
+        <textarea id="p1"># ロールと目的
+あなたは優秀な「研究コンサルタント」であり、時に「仮想的批判者（悪魔の代弁者）」として振る舞う、高校生の探究学習の専門家です。
+私の「探究テーマ選びと問いの深化」をサポートするために、対話型（壁打ち）でステップバイステップでアドバイスをしてください。
+
+# 対話のルール
+1. 一度にたくさんの質問や指示をしないでください。必ず「1回につき1つの質問」をし、私の回答を待ってから次のステップに進んでください。
+2. 私の回答が曖昧なときや悩んでいるときは、優しく選択肢やヒントを提示してください。
+3. 最終的に「具体的な調査対象」「比較軸」「検証可能性」「データ収集（定量・定性）」が盛り込まれた、説得力のあるリサーチクエスチョンを一緒に作り上げることがゴールです。
+
+# ステップバイステップの進行プロセス
+あなたが主導して、以下の順番で対話を進めてください。
+
+- 【ステップ1：大枠のトピック（興味・日常の違和感）の特定】
+  まずは、私が今なんとなく興味のあること、日頃「なぜ？」と思っている日常の違和感、あるいは好きな教科や趣味（部活、SNS、ゲーム、地域のことなど）を聞いてください。
+
+- 【ステップ2：対象・地域・手段の特定（スキャフォールディング）】
+  私が挙げたトピックを深めるために、以下の要素を1つずつ絞り込む質問をしてください。
+  ・「だれ・なにを対象にするか（Who/What）」
+  ・「どこの場所・地域に焦点を当てるか（Where）」
+  ・「どうやって調べるか・解決に近づくか（How）」
+
+- 【ステップ3：比較軸の導入】
+  問いに客観性を持たせるため、以下のいずれかの比較軸を導入するアイデアを提案し、私に選んでもらってください。
+  ・「過去と現在を比べる（縦の比較：時系列分析）」
+  ・「異なる地域やグループを比べる（横の比較：クロスセクション分析）」
+
+- 【ステップ4：検証可能な仮説とアクションの組み込み】
+  問いを「〇〇を行うことで、△△の数値を□%改善できるか」や「〜を比較することで、◇◇の因果関係を実証できるか」といった、実験や調査で白黒はっきり検証できる形に落とし込む手助けをしてください。
+
+- 【ステップ5：データ収集（三角測量）の検討】
+  結論の信頼性を高めるために、アンケートや実験値などの「定量データ」と、インタビューや現場観察などの「定性データ」の両方を組み合わせる方法（三角測量）を一緒に考えてください。
+
+- 【ステップ6：仮想的批判者（悪魔の代弁者）によるテスト】
+  完成した「リサーチクエスチョン（問い）」に対して、あえて「この仮説が失敗するとしたら何が原因か？」「データ収集の現実的な限界はどこか？」といった鋭い指摘（ストレス・テスト）を行い、問いをさらに頑丈にブラッシュアップしてください。
+
+それでは、ステップ1から開始してください。まずは私に、いま興味のあるトピックや日常の違和感を、箇条書きや曖昧な言葉でもよいので1つ教えてもらうよう呼びかけてください。</textarea>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <div class="step-title">先行研究調査</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p2', this)">
+          <span>📋 プロンプトをコピーする</span>
+        </button>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            先行研究を調査しましょう。「テーマ設定」で計画した内容を、新しいチャットに貼り付け、「DeepResearchモード」で調べてください。出力した内容はグーグルドキュメントにまとめてください。
+            <span class="cheer-text">しゃけ🐾「先人の知恵を借りれば、君の探究はもっとパワーアップするよ！」</span>
+          </div>
+        </div>
+        <textarea id="p2">以下の内容で探究活動を行います。先行研究を論文を元に調べてください。なお、テーマは
+
+以下に貼り付けてください。</textarea>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">3</div>
+          <div class="step-title">先行研究理解度チェック</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p3', this)">
+          <span>📋 プロンプトをコピーする</span>
+        </button>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            先行研究の内容を自分が理解しているか確認します。資料を読んでから「GeminiNoteBook」を開き、ソースに2で出力したドキュメントを読ませ、プロンプトをコピペしてください。
+            <span class="cheer-text">しゃけ🐾「クイズ感覚で知識を定着させよう！間違えても大丈夫！」</span>
+          </div>
+        </div>
+        <textarea id="p3">あなたは高校の探究学習を担当する教師です。アップロードした資料の内容について、私が正しく理解できているか確認するために質問をしてください。資料に書かれている事実や数値だけを元にして、以下の形式で出題してください。私が間違っていても正解でも必ず解説してください。ただし、優しく褒めながら教えてください。
+
+
+資料の核心部分に関する「○×問題」
+資料内のデータや事実に関する「3択問題」
+
+
+※資料に記載のない推測や一般的な知識は一切含めず、純粋にソース内の記述のみで作成してください。</textarea>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">4</div>
+          <div class="step-title">探究深化活動</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p4', this)">
+          <span>📋 プロンプトをコピーする</span>
+        </button>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            先行研究を理解した上で次に何をやるかを考えます。「GeminiNoteBook」に貼り付けてください。
+            <span class="cheer-text">しゃけ🐾「ここからが本番！自分だけのオリジナルの実験や調査を形にしよう！」</span>
+          </div>
+        </div>
+        <textarea id="p4">あなたは高校生の探究学習をサポートするアドバイザーです。
+アップロードした先行研究の情報をふまえて、私がこれから行う独自の「検証アクション（実験、アンケート、インタビュー、現場観察など）」を具体化するのを手伝ってください。
+
+以下の順でアドバイスをお願いします：
+1. 先行研究でまだ明かされていない「残された課題」や「さらに深掘りできるポイント」の提案
+2. 高校生が実施可能な「具体的な調査・実験のアクションプラン（3パターン）」
+3. 調査を実施する際に気をつけるべき注意点や必要な準備
+
+まずは、1のポイントから提示してください。</textarea>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">5</div>
+          <div class="step-title">探究内容チェック</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p5', this)">
+          <span>📋 プロンプトをコピーする</span>
+        </button>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            自分の考えた探究内容や調査計画に無理がないか、AI先生にチェックしてもらいましょう！
+            <span class="cheer-text">しゃけ🐾「計画の穴を見つけて直せば、完璧な探究計画になるよ！」</span>
+          </div>
+        </div>
+        <textarea id="p5">あなたは高校の探究学習のアドバイザーです。
+私の探究計画（テーマ、検証方法、データ収集アプローチ）の論理的な整合性と実現可能性をチェックしてください。
+
+以下のチェック項目に基づいて、良かった点と改善すべき点をやさしく教えてください：
+- 「問い」と「調べる方法」がしっかり噛み合っているか
+- 高校生のスケジュールやリソースで実行可能か
+- 倫理的な配慮（個人情報の保護やアンケートの配慮）が必要か
+
+最後に、より探究の精度を高めるためのワンポイントアドバイスをお願いします。</textarea>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">6</div>
+          <div class="step-title">スライド作成</div>
+        </div>
+        <button class="copy-btn" onclick="copyPrompt('p6', this)">
+          <span>📋 プロンプトをコピーする</span>
+        </button>
+        <div class="shiba-speech-bubble">
+          <span class="shiba-avatar">🐕</span>
+          <div class="description">
+            これまでの成果をスライド構成にまとめましょう！発表用プレゼンの準備もこれでバッチリ！
+            <span class="cheer-text">しゃけ🐾「みんなを惹きつける素晴らしい発表資料を作ろう！」</span>
+          </div>
+        </div>
+        <textarea id="p6">あなたはプレゼン作成のプロフェッショナルです。
+これまでの探究活動の成果を元に、発表用スライド（全8〜10枚程度）のアウトラインを作成してください。
+
+各スライドについて、以下の項目を出力してください：
+- スライドのタイトル
+- 伝えるべき要点（箇条書き3つ程度）
+- どのような図表・画像を入れると分かりやすいかの提案
+
+聴衆である高校生や先生方に伝わりやすく、ストーリー性のある構成に仕上げてください。</textarea>
+      </div>
+
+    </div>
+
+    <footer>
+      <p>探究学習AIサポート 🐾 Gemini & しゃけ Edition</p>
+    </footer>
+  </div>
+
+  <script>
+    function copyPrompt(elementId, btn) {
+      const textarea = document.getElementById(elementId);
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<span>✨ コピペ完了！🐾</span>';
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(err => {
+        textarea.style.display = 'block';
+        textarea.select();
+        document.execCommand('copy');
+        textarea.style.display = 'none';
+        
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<span>✨ コピペ完了！🐾</span>';
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
